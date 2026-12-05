@@ -6,6 +6,10 @@ android {
     namespace = "com.supptic.spamguard"
     compileSdk {
         version = release(37)
+
+        buildFeatures {
+            viewBinding = true
+        }
     }
 
     defaultConfig {
