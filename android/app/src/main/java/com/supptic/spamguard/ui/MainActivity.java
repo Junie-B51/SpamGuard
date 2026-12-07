@@ -5,9 +5,14 @@ import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 
@@ -32,28 +37,35 @@ public class MainActivity extends AppCompatActivity {
 
         viewModel = new ViewModelProvider(this).get(AnalyseViewModel.class);
 
-        // 2. Gestion du menu (Partie 3)
-        binding.toolbar.setOnMenuItemClickListener(item -> {
-            int id = item.getItemId();
-            if (id == R.id.action_modele) {
-                startActivity(new Intent(this, ModeleActivity.class));
-                return true;
-            }
-            return false;
-        });
-
-        // 3. Configuration des boutons (Partie 2)
+        // 2. Configuration des boutons et observation
         configurerBoutons();
         observerViewModel();
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.menu_main, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        if (item.getItemId() == R.id.action_modele) {
+            startActivity(new Intent(this, ModeleActivity.class));
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
     }
 
     private void configurerBoutons() {
         binding.btnColler.setOnClickListener(v -> {
             ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
-            if (clipboard != null && clipboard.hasPrimaryClip() && clipboard.getPrimaryClip() != null) {
+            if (clipboard != null && clipboard.hasPrimaryClip() && clipboard.getPrimaryClip() != null && clipboard.getPrimaryClip().getItemCount() > 0) {
                 ClipData.Item item = clipboard.getPrimaryClip().getItemAt(0);
-                if (item != null && item.getText() != null) {
-                    binding.etMessage.setText(item.getText().toString());
+                CharSequence text = item != null ? item.coerceToText(this) : null;
+                if (text != null && text.length() > 0) {
+                    binding.etMessage.setText(text);
+                    binding.tilMessage.setError(null);
                 } else {
                     Toast.makeText(this, R.string.presse_papiers_vide, Toast.LENGTH_SHORT).show();
                 }
@@ -62,8 +74,29 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        binding.chipArnaque.setOnClickListener(v -> binding.etMessage.setText(R.string.texte_exemple_arnaque));
-        binding.chipNormal.setOnClickListener(v -> binding.etMessage.setText(R.string.texte_exemple_normal));
+        binding.chipArnaque.setOnClickListener(v -> {
+            binding.etMessage.setText(R.string.texte_exemple_arnaque);
+            binding.tilMessage.setError(null);
+        });
+        binding.chipNormal.setOnClickListener(v -> {
+            binding.etMessage.setText(R.string.texte_exemple_normal);
+            binding.tilMessage.setError(null);
+        });
+
+        binding.etMessage.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                if (s != null && s.length() > 0) {
+                    binding.tilMessage.setError(null);
+                }
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {}
+        });
 
         binding.btnAnalyser.setOnClickListener(v -> {
             String texte = binding.etMessage.getText() != null ? binding.etMessage.getText().toString().trim() : "";
@@ -78,6 +111,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void observerViewModel() {
         viewModel.getAnalyse().observe(this, resultat -> {
+            if (resultat == null) return;
             switch (resultat.etat) {
                 case CHARGEMENT:
                     binding.progress.setVisibility(View.VISIBLE);
@@ -88,20 +122,23 @@ public class MainActivity extends AppCompatActivity {
                 case SUCCES:
                     binding.progress.setVisibility(View.GONE);
                     binding.btnAnalyser.setEnabled(true);
-                    afficherResultat(resultat.donnees);
+                    if (resultat.donnees != null) {
+                        afficherResultat(resultat.donnees);
+                    }
                     break;
 
                 case ERREUR:
                     binding.progress.setVisibility(View.GONE);
                     binding.btnAnalyser.setEnabled(true);
                     binding.cardResultat.setVisibility(View.GONE);
-                    Toast.makeText(this, resultat.message, Toast.LENGTH_LONG).show();
+                    Toast.makeText(this, resultat.message != null ? resultat.message : getString(R.string.erreur_vide), Toast.LENGTH_LONG).show();
                     break;
             }
         });
     }
 
     private void afficherResultat(ReponseAnalyse reponse) {
+        if (reponse == null) return;
         binding.cardResultat.setVisibility(View.VISIBLE);
 
         if (reponse.isSpam()) {
