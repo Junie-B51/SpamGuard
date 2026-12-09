@@ -3,6 +3,7 @@ package com.supptic.spamguard.ui;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Toast;
@@ -12,7 +13,6 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.supptic.spamguard.R;
 import com.supptic.spamguard.databinding.ActivityMainBinding;
-import com.supptic.spamguard.data.Resultat;
 import com.supptic.spamguard.model.ReponseAnalyse;
 import com.supptic.spamguard.viewmodel.AnalyseViewModel;
 
@@ -25,51 +25,58 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // On relie le code Java au fichier XML (activity_main.xml)
+        // 1. Initialisation de la liaison avec le XML
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         setSupportActionBar(binding.toolbar);
 
-        // On récupère le ViewModel
         viewModel = new ViewModelProvider(this).get(AnalyseViewModel.class);
 
+        // 2. Gestion du menu (Partie 3)
+        binding.toolbar.setOnMenuItemClickListener(item -> {
+            int id = item.getItemId();
+            if (id == R.id.action_modele) {
+                startActivity(new Intent(this, ModeleActivity.class));
+                return true;
+            }
+            return false;
+        });
+
+        // 3. Configuration des boutons (Partie 2)
         configurerBoutons();
         observerViewModel();
     }
 
     private void configurerBoutons() {
-        // 1. Bouton Coller (Presse-papiers)
         binding.btnColler.setOnClickListener(v -> {
             ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
-            if (clipboard != null && clipboard.hasPrimaryClip()) {
+            if (clipboard != null && clipboard.hasPrimaryClip() && clipboard.getPrimaryClip() != null) {
                 ClipData.Item item = clipboard.getPrimaryClip().getItemAt(0);
-                binding.etMessage.setText(item.getText().toString());
+                if (item != null && item.getText() != null) {
+                    binding.etMessage.setText(item.getText().toString());
+                } else {
+                    Toast.makeText(this, R.string.presse_papiers_vide, Toast.LENGTH_SHORT).show();
+                }
             } else {
                 Toast.makeText(this, R.string.presse_papiers_vide, Toast.LENGTH_SHORT).show();
             }
         });
 
-        // 2. Boutons d'exemple (Chips)
-        binding.chipArnaque.setOnClickListener(v ->
-                binding.etMessage.setText(R.string.texte_exemple_arnaque));
-        binding.chipNormal.setOnClickListener(v ->
-                binding.etMessage.setText(R.string.texte_exemple_normal));
+        binding.chipArnaque.setOnClickListener(v -> binding.etMessage.setText(R.string.texte_exemple_arnaque));
+        binding.chipNormal.setOnClickListener(v -> binding.etMessage.setText(R.string.texte_exemple_normal));
 
-        // 3. Bouton Analyser
         binding.btnAnalyser.setOnClickListener(v -> {
             String texte = binding.etMessage.getText() != null ? binding.etMessage.getText().toString().trim() : "";
-
             if (texte.isEmpty()) {
                 binding.tilMessage.setError(getString(R.string.erreur_vide));
             } else {
                 binding.tilMessage.setError(null);
-                viewModel.analyser(texte); // On envoie le texte au ViewModel
+                viewModel.analyser(texte);
             }
         });
     }
 
     private void observerViewModel() {
-        // On observe les changements d'état (CHARGEMENT, SUCCES, ERREUR)
         viewModel.getAnalyse().observe(this, resultat -> {
             switch (resultat.etat) {
                 case CHARGEMENT:
@@ -98,13 +105,11 @@ public class MainActivity extends AppCompatActivity {
         binding.cardResultat.setVisibility(View.VISIBLE);
 
         if (reponse.isSpam()) {
-            // Style Arnaque (Rouge)
             binding.cardResultat.setStrokeColor(getColor(R.color.danger));
             binding.tvVerdict.setText(R.string.verdict_spam);
             binding.tvVerdict.setTextColor(getColor(R.color.danger));
             binding.tvConseil.setText(R.string.conseil_spam);
         } else {
-            // Style Fiable (Vert)
             binding.cardResultat.setStrokeColor(getColor(R.color.safe));
             binding.tvVerdict.setText(R.string.verdict_fiable);
             binding.tvVerdict.setTextColor(getColor(R.color.safe));

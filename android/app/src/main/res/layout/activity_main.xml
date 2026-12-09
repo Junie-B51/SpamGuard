@@ -6,7 +6,6 @@
     android:background="@color/background"
     android:fitsSystemWindows="true">
 
-    <!-- Barre du haut -->
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -17,10 +16,10 @@
             style="@style/Widget.SpamGuard.Toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
+            app:menu="@menu/menu_main"
             app:title="@string/app_name" />
     </com.google.android.material.appbar.AppBarLayout>
 
-    <!-- Zone défilante -->
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -32,7 +31,6 @@
             android:orientation="vertical"
             android:paddingBottom="24dp">
 
-            <!-- En-tête en dégradé -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -41,7 +39,6 @@
                 android:paddingHorizontal="24dp"
                 android:paddingTop="20dp"
                 android:paddingBottom="56dp">
-
                 <ImageView
                     android:layout_width="56dp"
                     android:layout_height="56dp"
@@ -50,7 +47,6 @@
                     android:padding="14dp"
                     android:src="@android:drawable/ic_lock_lock"
                     app:tint="@color/on_primary" />
-
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -59,7 +55,6 @@
                     android:textColor="@color/on_primary"
                     android:textSize="24sp"
                     android:textStyle="bold" />
-
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -70,20 +65,17 @@
                     android:textSize="15sp" />
             </LinearLayout>
 
-            <!-- Carte de saisie (qui chevauche l'en-tête) -->
             <com.google.android.material.card.MaterialCardView
                 style="@style/Widget.SpamGuard.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="16dp"
                 android:layout_marginTop="-36dp">
-
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:padding="20dp">
-
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/tilMessage"
                         style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
@@ -92,7 +84,6 @@
                         android:hint="@string/hint_message"
                         app:counterEnabled="true"
                         app:counterMaxLength="1000">
-
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etMessage"
                             android:layout_width="match_parent"
@@ -101,14 +92,11 @@
                             android:inputType="textMultiLine"
                             android:minLines="4" />
                     </com.google.android.material.textfield.TextInputLayout>
-
-                    <!-- Bouton Coller et Chips d'exemples -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
                         android:orientation="horizontal">
-
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnColler"
                             style="@style/Widget.Material3.Button.TonalButton"
@@ -116,7 +104,6 @@
                             android:layout_height="wrap_content"
                             android:text="@string/coller"
                             android:textAllCaps="false" />
-
                         <com.google.android.material.chip.Chip
                             android:id="@+id/chipArnaque"
                             style="@style/Widget.Material3.Chip.Assist"
@@ -124,7 +111,6 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="8dp"
                             android:text="@string/exemple_arnaque" />
-
                         <com.google.android.material.chip.Chip
                             android:id="@+id/chipNormal"
                             style="@style/Widget.Material3.Chip.Assist"
@@ -133,8 +119,6 @@
                             android:layout_marginStart="8dp"
                             android:text="@string/exemple_normal" />
                     </LinearLayout>
-
-                    <!-- Bouton Analyser -->
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnAnalyser"
                         style="@style/Widget.SpamGuard.Button"
@@ -142,8 +126,6 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
                         android:text="@string/analyser" />
-
-                    <!-- Barre de chargement -->
                     <com.google.android.material.progressindicator.LinearProgressIndicator
                         android:id="@+id/progress"
                         android:layout_width="match_parent"
@@ -154,7 +136,6 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Carte de résultat (Cachée au départ) -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardResultat"
                 style="@style/Widget.SpamGuard.Card"
@@ -164,27 +145,23 @@
                 android:layout_marginTop="24dp"
                 android:visibility="gone"
                 app:strokeWidth="1dp">
-
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:padding="20dp">
-
                     <TextView
                         android:id="@+id/tvVerdict"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:textSize="20sp"
                         android:textStyle="bold" />
-
                     <TextView
                         android:id="@+id/tvConfiance"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
                         android:textColor="@color/text_secondary" />
-
                     <TextView
                         android:id="@+id/tvConseil"
                         android:layout_width="match_parent"
@@ -193,7 +170,6 @@
                         android:textColor="@color/text_primary" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
-
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

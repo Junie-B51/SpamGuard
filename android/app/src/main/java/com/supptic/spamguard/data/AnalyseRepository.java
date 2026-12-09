@@ -17,10 +17,7 @@ public class AnalyseRepository {
     private static AnalyseRepository instance;
     private final ApiService api = RetrofitClient.getApi();
     private final MutableLiveData<List<Analyse>> historique = new MutableLiveData<>(new ArrayList<>());
-    public static synchronized AnalyseRepository getInstance() {
-        if (instance == null) instance = new AnalyseRepository();
-        return instance;
-    }
+    public static synchronized AnalyseRepository getInstance() { if (instance == null) instance = new AnalyseRepository(); return instance; }
     public LiveData<List<Analyse>> getHistorique() { return historique; }
     public void analyser(String texte, Rappel<ReponseAnalyse> rappel) {
         executer(api.analyser(new RequeteAnalyse(texte)), resultat -> {

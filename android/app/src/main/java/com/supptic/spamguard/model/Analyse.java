@@ -4,9 +4,7 @@ public class Analyse {
     private final ReponseAnalyse reponse;
     private final long horodatage;
     public Analyse(String texte, ReponseAnalyse reponse) {
-        this.texte = texte;
-        this.reponse = reponse;
-        this.horodatage = System.currentTimeMillis();
+        this.texte = texte; this.reponse = reponse; this.horodatage = System.currentTimeMillis();
     }
     public String getTexte() { return texte; }
     public ReponseAnalyse getReponse() { return reponse; }
