@@ -4,6 +4,7 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -38,6 +39,12 @@ public class MainActivity extends AppCompatActivity {
 
         configurerBoutons();
         observerViewModel();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        viewModel.verifierServeur();
     }
 
     @Override
@@ -78,6 +85,8 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
+        binding.chipServeur.setOnClickListener(v -> viewModel.verifierServeur());
+
         binding.chipArnaque.setOnClickListener(v -> {
             binding.etMessage.setText(R.string.texte_exemple_arnaque);
             binding.tilMessage.setError(null);
@@ -115,6 +124,27 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void observerViewModel() {
+        viewModel.getEtatServeur().observe(this, resultat -> {
+            if (resultat == null) return;
+            switch (resultat.etat) {
+                case CHARGEMENT:
+                    majPastille(R.string.serveur_verification, R.color.on_primary_20);
+                    break;
+
+                case SUCCES:
+                    if (resultat.donnees != null && "ok".equals(resultat.donnees.getStatut())) {
+                        majPastille(R.string.serveur_en_ligne, R.color.safe);
+                    } else {
+                        majPastille(R.string.serveur_hors_ligne, R.color.danger);
+                    }
+                    break;
+
+                case ERREUR:
+                    majPastille(R.string.serveur_hors_ligne, R.color.danger);
+                    break;
+            }
+        });
+
         viewModel.getAnalyse().observe(this, resultat -> {
             if (resultat == null) return;
             switch (resultat.etat) {
@@ -140,6 +170,11 @@ public class MainActivity extends AppCompatActivity {
                     break;
             }
         });
+    }
+
+    private void majPastille(int texte, int couleur) {
+        binding.chipServeur.setText(texte);
+        binding.chipServeur.setChipBackgroundColor(ColorStateList.valueOf(getColor(couleur)));
     }
 
     private void afficherResultat(ReponseAnalyse reponse) {

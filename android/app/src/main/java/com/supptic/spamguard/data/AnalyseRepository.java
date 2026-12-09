@@ -1,5 +1,6 @@
 package com.supptic.spamguard.data;
 
+import com.supptic.spamguard.model.EtatServeur;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
@@ -51,6 +52,8 @@ public class AnalyseRepository {
 
     public void infosModele(Rappel<InfosModele> rappel) {
         executer(api.infosModele(), rappel);
+    }    public void verifierServeur(Rappel<EtatServeur> rappel) {
+        executer(api.sante(), rappel);
     }
 
     public void viderHistorique() {
