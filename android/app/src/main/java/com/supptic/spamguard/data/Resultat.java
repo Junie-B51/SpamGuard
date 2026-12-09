@@ -8,7 +8,9 @@ public class Resultat<T> {
     public final String message;
 
     private Resultat(Etat etat, T donnees, String message) {
-        this.etat = etat; this.donnees = donnees; this.message = message;
+        this.etat = etat;
+        this.donnees = donnees;
+        this.message = message;
     }
 
     public static <T> Resultat<T> chargement() { return new Resultat<>(Etat.CHARGEMENT, null, null); }

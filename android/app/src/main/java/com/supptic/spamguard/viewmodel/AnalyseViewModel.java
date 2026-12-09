@@ -16,11 +16,9 @@ public class AnalyseViewModel extends ViewModel {
 
     private final AnalyseRepository repository = AnalyseRepository.getInstance();
 
-    // LiveData permet à l'écran de "regarder" ce qui se passe et de se mettre à jour tout seul
     private final MutableLiveData<Resultat<ReponseAnalyse>> analyse = new MutableLiveData<>();
     private final MutableLiveData<Resultat<InfosModele>> infos = new MutableLiveData<>();
 
-    // ---- Analyse (MainActivity) ----
     public LiveData<Resultat<ReponseAnalyse>> getAnalyse() { return analyse; }
 
     public void analyser(String texte) {
@@ -28,12 +26,11 @@ public class AnalyseViewModel extends ViewModel {
         repository.analyser(texte, analyse::setValue);
     }
 
-    // ----- Historique (HistoriqueActivity) -----
     public LiveData<List<Analyse>> getHistorique() { return repository.getHistorique(); }
     public void viderHistorique() { repository.viderHistorique(); }
 
-    // ----- Infos du modèle (ModeleActivity) -----
     public LiveData<Resultat<InfosModele>> getInfos() { return infos; }
+
     public void chargerInfos() {
         infos.setValue(Resultat.chargement());
         repository.infosModele(infos::setValue);
