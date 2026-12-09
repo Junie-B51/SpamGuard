@@ -19,7 +19,6 @@ android/local.properties
 *.apk
 *.keystore
 *.jks
-captures/
 .externalNativeBuild/
 .cxx/
 .gradle/
