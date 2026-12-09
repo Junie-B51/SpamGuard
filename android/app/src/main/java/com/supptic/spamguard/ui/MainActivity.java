@@ -25,14 +25,12 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // 1. Initialisation de la liaison avec le XML
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         setSupportActionBar(binding.toolbar);
 
         viewModel = new ViewModelProvider(this).get(AnalyseViewModel.class);
 
-        // 2. Gestion du menu (Partie 3)
         binding.toolbar.setOnMenuItemClickListener(item -> {
             int id = item.getItemId();
             if (id == R.id.action_modele) {
@@ -42,7 +40,6 @@ public class MainActivity extends AppCompatActivity {
             return false;
         });
 
-        // 3. Configuration des boutons (Partie 2)
         configurerBoutons();
         observerViewModel();
     }

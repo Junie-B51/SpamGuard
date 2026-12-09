@@ -1,5 +1,7 @@
 package com.supptic.spamguard.model;
+
 import com.google.gson.annotations.SerializedName;
+
 public class InfosModele {
     private String algorithme;
     private double exactitude;
@@ -9,6 +11,7 @@ public class InfosModele {
     @SerializedName("nb_entrainement") private int nbEntrainement;
     @SerializedName("nb_test") private int nbTest;
     @SerializedName("date_entrainement") private String dateEntrainement;
+
     public String getAlgorithme() { return algorithme; }
     public double getExactitude() { return exactitude; }
     public double getPrecisionSpam() { return precisionSpam; }
