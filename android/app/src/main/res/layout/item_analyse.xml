@@ -25,25 +25,10 @@
             android:layout_height="44dp"
             android:background="@drawable/bg_circle"
             android:backgroundTint="@color/danger_container"
-            REPUBLIQUE DU CAMEROUN
-            Paix-Travail-Patrie
-        ******
-        ÉCOLE NATIONALE SUPÉRIEURE DES
-        POSTES, DES TÉLÉCOMMUNICATIONS ET
-        DES TECHNOLOGIES DE L’INFORMATION
-        ET DE LA COMMUNICATION
-        REPUBLIC OF CAMEROON
-        Peace - Work - Fatherland
-        ******
-        NATIONAL ADVANCED SCHOOL OF
-        POSTS, TELECOMMUNICATIONS, AND
-        INFORMATION AND COMMUNICATION
-        TECHNOLOGIES
-
-        android:contentDescription="@null"
-        android:padding="10dp"
-        android:src="@drawable/ic_dangerous"
-        app:tint="@color/danger" />
+            android:contentDescription="@null"
+            android:padding="10dp"
+            android:src="@drawable/ic_dangerous"
+            app:tint="@color/danger" />
 
         <!-- Message + verdict + heure -->
         <LinearLayout
@@ -61,8 +46,7 @@
                 android:maxLines="2"
                 android:textColor="@color/text_primary"
                 android:textSize="15sp"
-                tools:text="WINNER!! As a valued network customer you have been selected to
-receive a prize" />
+                tools:text="WINNER!! As a valued network customer you have been selected to receive a prize" />
 
             <LinearLayout
                 android:layout_width="wrap_content"

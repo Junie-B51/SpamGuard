@@ -48,7 +48,11 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        if (item.getItemId() == R.id.action_modele) {
+        int id = item.getItemId();
+        if (id == R.id.action_historique) {
+            startActivity(new Intent(this, HistoriqueActivity.class));
+            return true;
+        } else if (id == R.id.action_modele) {
             startActivity(new Intent(this, ModeleActivity.class));
             return true;
         }
@@ -56,6 +60,8 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void configurerBoutons() {
+        binding.btnHistorique.setOnClickListener(v ->
+                startActivity(new Intent(this, HistoriqueActivity.class)));
         binding.btnColler.setOnClickListener(v -> {
             ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
             if (clipboard != null && clipboard.hasPrimaryClip() && clipboard.getPrimaryClip() != null && clipboard.getPrimaryClip().getItemCount() > 0) {
@@ -80,6 +86,7 @@ public class MainActivity extends AppCompatActivity {
             binding.etMessage.setText(R.string.texte_exemple_normal);
             binding.tilMessage.setError(null);
         });
+
 
         binding.etMessage.addTextChangedListener(new TextWatcher() {
             @Override
