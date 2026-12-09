@@ -21,6 +21,7 @@ import retrofit2.Callback;
 import retrofit2.Response;
 
 public class AnalyseRepository {
+
     private static AnalyseRepository instance;
     private final ApiService api = RetrofitClient.getApi();
     private final MutableLiveData<List<Analyse>> historique = new MutableLiveData<>(new ArrayList<>());
@@ -71,7 +72,8 @@ public class AnalyseRepository {
             @Override
             public void onFailure(Call<T> call, Throwable t) {
                 if (rappel == null) return;
-                rappel.surResultat(Resultat.erreur("Serveur injoignable. Vérifiez que l'API (uvicorn) est démarrée."));
+                rappel.surResultat(Resultat.erreur(
+                        "Serveur injoignable. Vérifiez que l'API (uvicorn) est démarrée."));
             }
         });
     }

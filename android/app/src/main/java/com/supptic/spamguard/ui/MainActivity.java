@@ -30,14 +30,12 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // 1. Initialisation de la liaison avec le XML
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         setSupportActionBar(binding.toolbar);
 
         viewModel = new ViewModelProvider(this).get(AnalyseViewModel.class);
 
-        // 2. Configuration des boutons et observation
         configurerBoutons();
         observerViewModel();
     }
