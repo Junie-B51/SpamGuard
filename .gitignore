@@ -22,3 +22,10 @@ android/local.properties
 captures/
 .externalNativeBuild/
 .cxx/
+.gradle/
+**/.gradle/
+build/
+**/build/
+.idea/
+*.iml
+local.properties
