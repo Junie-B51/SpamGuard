@@ -1,5 +1,4 @@
-même liste.
-        package com.supptic.spamguard.ui;
+package com.supptic.spamguard.ui;
 
 import android.os.Bundle;
 import android.view.View;

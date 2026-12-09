@@ -33,12 +33,15 @@ public class MainActivity extends AppCompatActivity {
 
         binding.toolbar.setOnMenuItemClickListener(item -> {
             int id = item.getItemId();
-            if (id == R.id.action_modele) {
+            if (id == R.id.action_historique) {
+                startActivity(new Intent(this, HistoriqueActivity.class));
+                return true;
+            } else if (id == R.id.action_modele) {
                 startActivity(new Intent(this, ModeleActivity.class));
                 return true;
             }
             return false;
-        });
+        });;
 
         configurerBoutons();
         observerViewModel();
