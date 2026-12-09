@@ -60,6 +60,8 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void configurerBoutons() {
+        binding.btnHistorique.setOnClickListener(v ->
+                startActivity(new Intent(this, HistoriqueActivity.class)));
         binding.btnColler.setOnClickListener(v -> {
             ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
             if (clipboard != null && clipboard.hasPrimaryClip() && clipboard.getPrimaryClip() != null && clipboard.getPrimaryClip().getItemCount() > 0) {
@@ -84,6 +86,7 @@ public class MainActivity extends AppCompatActivity {
             binding.etMessage.setText(R.string.texte_exemple_normal);
             binding.tilMessage.setError(null);
         });
+
 
         binding.etMessage.addTextChangedListener(new TextWatcher() {
             @Override

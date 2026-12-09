@@ -25,6 +25,7 @@
     <string name="titre_historique">Historique</string>
     <string name="vider">Vider l\'historique</string>
     <string name="menu_historique">Historique</string>
+    <string name="consulter_historique">Consulter l\'historique</string>
 
     <!-- Écran Modèle (Partie 3 - Étudiant B) -->
     <string name="titre_modele">À propos du modèle</string>
