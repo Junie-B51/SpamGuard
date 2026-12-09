@@ -3,6 +3,8 @@ package com.supptic.spamguard.data;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.supptic.spamguard.model.Analyse;
 import com.supptic.spamguard.model.InfosModele;
@@ -29,16 +31,21 @@ public class AnalyseRepository {
         return instance;
     }
 
-    public LiveData<List<Analyse>> getHistorique() { return historique; }
+    public LiveData<List<Analyse>> getHistorique() {
+        return historique;
+    }
 
     public void analyser(String texte, Rappel<ReponseAnalyse> rappel) {
         executer(api.analyser(new RequeteAnalyse(texte)), resultat -> {
-            if (resultat.etat == Resultat.Etat.SUCCES) {
-                List<Analyse> liste = new ArrayList<>(historique.getValue());
+            if (resultat.etat == Resultat.Etat.SUCCES && resultat.donnees != null) {
+                List<Analyse> currentList = historique.getValue();
+                List<Analyse> liste = currentList != null ? new ArrayList<>(currentList) : new ArrayList<>();
                 liste.add(0, new Analyse(texte, resultat.donnees));
                 historique.setValue(liste);
             }
-            rappel.surResultat(resultat);
+            if (rappel != null) {
+                rappel.surResultat(resultat);
+            }
         });
     }
 
@@ -54,6 +61,7 @@ public class AnalyseRepository {
         appel.enqueue(new Callback<T>() {
             @Override
             public void onResponse(Call<T> call, Response<T> response) {
+                if (rappel == null) return;
                 if (response.isSuccessful()) {
                     rappel.surResultat(Resultat.succes(response.body()));
                 } else {
@@ -63,6 +71,7 @@ public class AnalyseRepository {
 
             @Override
             public void onFailure(Call<T> call, Throwable t) {
+                if (rappel == null) return;
                 rappel.surResultat(Resultat.erreur(
                         "Serveur injoignable. Vérifiez que l'API (uvicorn) est démarrée."));
             }
@@ -72,9 +81,24 @@ public class AnalyseRepository {
     private String messageErreur(Response<?> response) {
         try {
             String corps = response.errorBody() != null ? response.errorBody().string() : "";
-            return JsonParser.parseString(corps).getAsJsonObject().get("message").getAsString();
-        } catch (Exception e) {
-            return "Erreur " + response.code();
-        }
+            if (!corps.trim().isEmpty()) {
+                JsonElement element = JsonParser.parseString(corps);
+                if (element.isJsonObject()) {
+                    JsonObject obj = element.getAsJsonObject();
+                    if (obj.has("message") && !obj.get("message").isJsonNull()) {
+                        return obj.get("message").getAsString();
+                    }
+                    if (obj.has("detail") && !obj.get("detail").isJsonNull()) {
+                        JsonElement detail = obj.get("detail");
+                        if (detail.isJsonPrimitive()) {
+                            return detail.getAsString();
+                        } else {
+                            return detail.toString();
+                        }
+                    }
+                }
+            }
+        } catch (Exception ignored) {}
+        return "Erreur " + response.code();
     }
 }

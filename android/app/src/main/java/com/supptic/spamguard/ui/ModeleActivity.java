@@ -10,6 +10,7 @@ import androidx.lifecycle.ViewModelProvider;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.supptic.spamguard.R;
+import com.supptic.spamguard.data.Resultat;
 import com.supptic.spamguard.model.InfosModele;
 import com.supptic.spamguard.viewmodel.AnalyseViewModel;
 
@@ -37,20 +38,29 @@ public class ModeleActivity extends AppCompatActivity {
 
         // 4. Observation de l'état (Chargement / Succès / Erreur)
         viewModel.getInfos().observe(this, resultat -> {
-            // On affiche la roue de chargement si l'état est CHARGEMENT
-            progress.setVisibility(resultat.etat == com.supptic.spamguard.data.Resultat.Etat.CHARGEMENT ? View.VISIBLE : View.GONE);
+            if (resultat == null) return;
+
+            progress.setVisibility(resultat.etat == Resultat.Etat.CHARGEMENT ? View.VISIBLE : View.GONE);
 
             switch (resultat.etat) {
                 case CHARGEMENT:
+                    contenu.setVisibility(View.GONE);
                     layoutErreur.setVisibility(View.GONE);
                     break;
                 case SUCCES:
-                    contenu.setVisibility(View.VISIBLE);
-                    afficher(resultat.donnees);
+                    if (resultat.donnees != null) {
+                        contenu.setVisibility(View.VISIBLE);
+                        layoutErreur.setVisibility(View.GONE);
+                        afficher(resultat.donnees);
+                    }
                     break;
                 case ERREUR:
-                    ((TextView) findViewById(R.id.tvErreur)).setText(resultat.message);
+                    contenu.setVisibility(View.GONE);
                     layoutErreur.setVisibility(View.VISIBLE);
+                    TextView tvErreur = findViewById(R.id.tvErreur);
+                    if (tvErreur != null) {
+                        tvErreur.setText(resultat.message != null ? resultat.message : "Erreur inconnue");
+                    }
                     break;
             }
         });
@@ -64,10 +74,19 @@ public class ModeleActivity extends AppCompatActivity {
         }
     }
 
-    // Méthode pour remplir les textes de l'écran avec les données de l'API
     private void afficher(InfosModele m) {
-        ((TextView) findViewById(R.id.tvAlgorithme)).setText(m.getAlgorithme());
-        ((TextView) findViewById(R.id.tvDate)).setText(getString(R.string.date_format, m.getDateEntrainement()));
+        if (m == null) return;
+        TextView tvAlgorithme = findViewById(R.id.tvAlgorithme);
+        TextView tvDate = findViewById(R.id.tvDate);
+        TextView tvNbEntrainement = findViewById(R.id.tvNbEntrainement);
+        TextView tvNbTest = findViewById(R.id.tvNbTest);
+
+        if (tvAlgorithme != null) {
+            tvAlgorithme.setText(m.getAlgorithme() != null ? m.getAlgorithme() : "");
+        }
+        if (tvDate != null) {
+            tvDate.setText(getString(R.string.date_format, m.getDateEntrainement() != null ? m.getDateEntrainement() : "N/A"));
+        }
 
         // Remplissage des 4 tuiles
         remplirTuile(R.id.tuileExactitude, R.string.metrique_exactitude, R.string.aide_exactitude, m.getExactitude());
@@ -76,19 +95,37 @@ public class ModeleActivity extends AppCompatActivity {
         remplirTuile(R.id.tuileF1, R.string.metrique_f1, R.string.aide_f1, m.getF1Spam());
 
         // Remplissage des données d'entraînement
-        ((TextView) findViewById(R.id.tvNbEntrainement)).setText(getString(R.string.nb_entrainement_format, m.getNbEntrainement()));
-        ((TextView) findViewById(R.id.tvNbTest)).setText(getString(R.string.nb_test_format, m.getNbTest()));
+        if (tvNbEntrainement != null) {
+            tvNbEntrainement.setText(getString(R.string.nb_entrainement_format, m.getNbEntrainement()));
+        }
+        if (tvNbTest != null) {
+            tvNbTest.setText(getString(R.string.nb_test_format, m.getNbTest()));
+        }
     }
 
-    /**
-     * Méthode magique qui va chercher les vues à l'intérieur d'une tuile incluse (<include>)
-     * et met à jour la valeur (ex: 0.978 -> 97,8%) et la barre de progression.
-     */
     private void remplirTuile(int idTuile, int libelle, int aide, double valeur) {
         View tuile = findViewById(idTuile);
-        ((TextView) tuile.findViewById(R.id.tvValeur)).setText(String.format(Locale.FRANCE, "%.1f %%", valeur * 100));
-        ((TextView) tuile.findViewById(R.id.tvLibelle)).setText(libelle);
-        ((TextView) tuile.findViewById(R.id.tvAide)).setText(aide);
-        ((LinearProgressIndicator) tuile.findViewById(R.id.barre)).setProgressCompat((int) Math.round(valeur * 100), true);
+        if (tuile == null) return;
+
+        double pourcentage = valeur <= 1.0 ? valeur * 100.0 : valeur;
+        int progressPercent = (int) Math.round(pourcentage);
+
+        TextView tvValeur = tuile.findViewById(R.id.tvValeur);
+        TextView tvLibelle = tuile.findViewById(R.id.tvLibelle);
+        TextView tvAide = tuile.findViewById(R.id.tvAide);
+        LinearProgressIndicator barre = tuile.findViewById(R.id.barre);
+
+        if (tvValeur != null) {
+            tvValeur.setText(String.format(Locale.FRANCE, "%.1f %%", pourcentage));
+        }
+        if (tvLibelle != null) {
+            tvLibelle.setText(libelle);
+        }
+        if (tvAide != null) {
+            tvAide.setText(aide);
+        }
+        if (barre != null) {
+            barre.setProgressCompat(progressPercent, true);
+        }
     }
 }
