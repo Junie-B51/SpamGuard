@@ -45,5 +45,5 @@
     <string name="nb_entrainement_format">%d messages d\'entraînement</string>
     <string name="nb_test_format">%d messages de test</string>
     <string name="reessayer">Réessayer</string>
-    <string name="pourcentage_format">%d %%%</string>
+    <string name="pourcentage_format">%1$.0f %%</string>
 </resources>

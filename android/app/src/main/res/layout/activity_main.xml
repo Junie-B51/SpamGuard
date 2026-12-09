@@ -1,184 +1,223 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background"
-    android:fitsSystemWindows="true">
+    android:background="@color/bg_color"
+    tools:ignore="HardcodedText,ContentDescription,SpellCheckingInspection">
 
-    <com.google.android.material.appbar.AppBarLayout
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:elevation="0dp">
+        android:orientation="vertical">
 
+        <!-- 1. BARRE DU HAUT (Avec l'ID toolbar) -->
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
-            style="@style/Widget.SpamGuard.Toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            app:title="@string/app_name" />
-    </com.google.android.material.appbar.AppBarLayout>
+            android:background="@color/primary_dark"
+            app:title="SpamGuard"
+            app:titleTextColor="@android:color/white" />
 
-    <androidx.core.widget.NestedScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        app:layout_behavior="@string/appbar_scrolling_view_behavior">
-
+        <!-- 2. EN-TÊTE BLEU (Avec le bouclier et la pastille) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@color/primary_blue"
             android:orientation="vertical"
-            android:paddingBottom="24dp">
+            android:padding="24dp">
+
+            <ImageView
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:background="@drawable/circle_bg"
+                android:padding="14dp"
+                android:src="@drawable/ic_shield"
+                app:tint="@android:color/white" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Ce SMS est-il une arnaque ?"
+                android:textColor="@android:color/white"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Collez le message : notre modèle l'analyse en une seconde."
+                android:textColor="#E0E5F2"
+                android:textSize="14sp" />
+
+            <!-- LA PASTILLE DU SERVEUR -->
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipServeur"
+                style="@style/Widget.Material3.Chip.Assist"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Vérification..."
+                android:textColor="@android:color/white"
+                app:chipBackgroundColor="#33FFFFFF"
+                app:chipIconTint="@android:color/white"
+                app:chipStrokeWidth="0dp" />
+        </LinearLayout>
+
+        <!-- 3. CARTE BLANCHE DE SAISIE -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="16dp"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="4dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_header"
                 android:orientation="vertical"
-                android:paddingHorizontal="24dp"
-                android:paddingTop="20dp"
-                android:paddingBottom="56dp">
-                <ImageView
-                    android:layout_width="56dp"
-                    android:layout_height="56dp"
-                    android:background="@drawable/bg_circle"
-                    android:backgroundTint="@color/on_primary_20"
-                    android:padding="14dp"
-                    android:src="@android:drawable/ic_lock_lock"
-                    app:tint="@color/on_primary" />
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:text="@string/accueil_titre"
-                    android:textColor="@color/on_primary"
-                    android:textSize="24sp"
-                    android:textStyle="bold" />
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:alpha="0.85"
-                    android:text="@string/accueil_sous_titre"
-                    android:textColor="@color/on_primary"
-                    android:textSize="15sp" />
-            </LinearLayout>
+                android:padding="16dp">
 
-            <com.google.android.material.card.MaterialCardView
-                style="@style/Widget.SpamGuard.Card"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginTop="-36dp">
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Message à analyser"
+                    app:boxStrokeColor="@color/primary_dark"
+                    app:boxStrokeWidth="2dp"
+                    app:startIconDrawable="@drawable/ic_chat">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etMessage"
+                        android:layout_width="match_parent"
+                        android:layout_height="120dp"
+                        android:gravity="top|start"
+                        android:inputType="textMultiLine"
+                        android:maxLength="1000" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="end"
+                    android:text="0/1000"
+                    android:textColor="@color/text_gray"
+                    android:textSize="12sp" />
+
+                <!-- Boutons Rapides -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="20dp">
-                    <com.google.android.material.textfield.TextInputLayout
-                        android:id="@+id/tilMessage"
-                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:hint="@string/hint_message"
-                        app:counterEnabled="true"
-                        app:counterMaxLength="1000">
-                        <com.google.android.material.textfield.TextInputEditText
-                            android:id="@+id/etMessage"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="top"
-                            android:inputType="textMultiLine"
-                            android:minLines="4" />
-                    </com.google.android.material.textfield.TextInputLayout>
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:orientation="horizontal">
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/btnColler"
-                            style="@style/Widget.Material3.Button.TonalButton"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/coller"
-                            android:textAllCaps="false" />
-                        <com.google.android.material.chip.Chip
-                            android:id="@+id/chipArnaque"
-                            style="@style/Widget.Material3.Chip.Assist"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="8dp"
-                            android:text="@string/exemple_arnaque" />
-                        <com.google.android.material.chip.Chip
-                            android:id="@+id/chipNormal"
-                            style="@style/Widget.Material3.Chip.Assist"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="8dp"
-                            android:text="@string/exemple_normal" />
-                    </LinearLayout>
+                    android:layout_marginTop="16dp"
+                    android:orientation="horizontal">
+
                     <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnAnalyser"
-                        style="@style/Widget.SpamGuard.Button"
-                        android:layout_width="match_parent"
+                        android:id="@+id/btnColler"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
-                        android:text="@string/analyser" />
-                    <com.google.android.material.progressindicator.LinearProgressIndicator
-                        android:id="@+id/progress"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:indeterminate="true"
-                        android:visibility="gone" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+                        android:layout_weight="1"
+                        android:layout_marginEnd="4dp"
+                        android:text="Coller"
+                        android:textColor="@color/primary_dark"
+                        android:textSize="12sp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        app:backgroundTint="#EBE0F5"
+                        app:cornerRadius="20dp"
+                        app:icon="@drawable/ic_content_paste"
+                        app:iconTint="@color/primary_dark"
+                        app:strokeWidth="0dp" />
 
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardResultat"
-                style="@style/Widget.SpamGuard.Card"
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnArnaque"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="4dp"
+                        android:text="Arnaque"
+                        android:textColor="@color/text_dark"
+                        android:textSize="12sp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        app:cornerRadius="20dp"
+                        app:icon="@drawable/ic_cancel"
+                        app:iconTint="@color/danger"
+                        app:strokeColor="#BDBDBD" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnNormal"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Message"
+                        android:textColor="@color/text_dark"
+                        android:textSize="12sp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        app:cornerRadius="20dp"
+                        app:icon="@drawable/ic_check_circle"
+                        app:iconTint="@color/safe"
+                        app:strokeColor="#BDBDBD" />
+                </LinearLayout>
+
+                <!-- Bouton Analyser -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnAnalyser"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:layout_marginTop="16dp"
+                    android:text="Analyser le message"
+                    android:textAllCaps="false"
+                    android:textSize="16sp"
+                    app:backgroundTint="@color/primary_dark"
+                    app:cornerRadius="12dp"
+                    app:icon="@drawable/ic_search"
+                    app:iconGravity="textStart"
+                    app:iconTint="@android:color/white" />
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- 4. CARTE DE RÉSULTAT (Cachée au départ) -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cardResultat"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="24dp"
+            android:visibility="gone"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="4dp">
+
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginTop="24dp"
-                android:visibility="gone"
-                app:strokeWidth="1dp">
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnHistorique"
-                    style="@style/Widget.Material3.Button.TonalButton"
+                android:orientation="vertical"
+                android:padding="24dp">
+
+                <TextView
+                    android:id="@+id/tvResultatTitre"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="16dp"
-                    android:layout_marginTop="16dp"
-                    android:text="@string/consulter_historique"
-                    android:textAllCaps="false"
-                    app:icon="@drawable/ic_history" />
-                <LinearLayout
+                    android:text="Résultat"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvResultatDescription"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="20dp">
-                    <TextView
-                        android:id="@+id/tvVerdict"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:textSize="20sp"
-                        android:textStyle="bold" />
-                    <TextView
-                        android:id="@+id/tvConfiance"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:textColor="@color/text_secondary" />
-                    <TextView
-                        android:id="@+id/tvConseil"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
-                        android:textColor="@color/text_primary" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-        </LinearLayout>
-    </androidx.core.widget.NestedScrollView>
-</androidx.coordinatorlayout.widget.CoordinatorLayout>
+                    android:layout_marginTop="8dp"
+                    android:textSize="16sp" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

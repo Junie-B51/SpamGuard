@@ -54,7 +54,7 @@
                     <ImageView
                         android:layout_width="56dp"
                         android:layout_height="56dp"
-                        android:background="@drawable/bg_circle"
+                        android:background="@drawable/circle_bg"
                         android:backgroundTint="@color/on_primary_20"
                         android:contentDescription="@null"
                         android:padding="14dp"

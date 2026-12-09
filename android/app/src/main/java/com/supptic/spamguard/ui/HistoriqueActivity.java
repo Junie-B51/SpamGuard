@@ -1,46 +1,57 @@
 package com.supptic.spamguard.ui;
 
 import android.os.Bundle;
-import android.view.View;
+import android.view.Menu;
+import android.view.MenuItem;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.appbar.MaterialToolbar;
 import com.supptic.spamguard.R;
-import com.supptic.spamguard.viewmodel.AnalyseViewModel;
+import com.supptic.spamguard.data.AnalyseRepository;
 
 public class HistoriqueActivity extends AppCompatActivity {
+
+    private HistoriqueAdapter adapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_historique);
 
-        AnalyseViewModel viewModel = new
-                ViewModelProvider(this).get(AnalyseViewModel.class);
-
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
-        toolbar.setNavigationOnClickListener(v -> finish());
-        toolbar.setOnMenuItemClickListener(item -> {
-            if (item.getItemId() == R.id.action_vider) {
-                viewModel.viderHistorique();
-                return true;
-            }
-            return false;
-        });
+        setSupportActionBar(toolbar);
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        }
 
-        AnalyseAdapter adapter = new AnalyseAdapter();
-        RecyclerView recycler = findViewById(R.id.recyclerHistorique);
-        recycler.setLayoutManager(new LinearLayoutManager(this));
-        recycler.setAdapter(adapter);
+        RecyclerView recyclerView = findViewById(R.id.recyclerView);
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
-        View layoutVide = findViewById(R.id.layoutVide);
-        viewModel.getHistorique().observe(this, liste -> {
-            adapter.submitList(liste);
-            layoutVide.setVisibility(liste.isEmpty() ? View.VISIBLE : View.GONE);
+        AnalyseRepository.getInstance().getHistorique().observe(this, analyses -> {
+            adapter = new HistoriqueAdapter(analyses);
+            recyclerView.setAdapter(adapter);
         });
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.history_menu, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        if (item.getItemId() == R.id.action_delete) {
+            AnalyseRepository.getInstance().viderHistorique();
+            return true;
+        } else if (item.getItemId() == android.R.id.home) {
+            finish();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
     }
 }
